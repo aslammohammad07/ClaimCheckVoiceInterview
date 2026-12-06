@@ -1,0 +1,13 @@
+.git
+.github
+**/.env
+**/*.db
+**/*.db-journal
+**/node_modules
+**/venv
+**/__pycache__
+**/*.pyc
+frontend/dist
+backend/tests
+docs
+*.zip

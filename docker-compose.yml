@@ -1,0 +1,20 @@
+# Run:  docker compose up --build      then open http://localhost:8000
+# Your key comes from backend/.env (copy backend/.env.example and fill it in).
+services:
+  claimcheck:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    environment:
+      DATABASE_URL: sqlite:////data/claimcheck.db
+      # Uncomment for a public deployment:
+      # ISOLATE_VISITORS: "1"
+      # RATE_LIMIT_PER_MIN: "20"
+    volumes:
+      - claimcheck-data:/data
+    restart: unless-stopped
+
+volumes:
+  claimcheck-data:
